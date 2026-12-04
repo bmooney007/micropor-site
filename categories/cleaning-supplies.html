@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Supplies | Micropor</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">Micro<span>por</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../index.html#packaging">Packaging</a>
+      <a href="../index.html#cert">CERT</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <p class="breadcrumb"><a href="../index.html">Home</a> → Cleaning Supplies</p>
+    <div class="page-header">
+      <h1>Cleaning Supplies</h1>
+      <p>Industrial and commercial cleaning supplies for facilities and job sites.</p>
+    </div>
+    <div class="empty-state">
+      <h3>Special Order / Call for Availability</h3>
+      <p>These items are available by special order or may have limited stock online. Contact us for current pricing, sizes, and lead times.</p>
+      <a href="tel:8019757650" class="contact-cta">Call 801-975-7650</a>
+    </div>
+  </div>
+  <footer>
+    <p class="phone">Call 801-975-7650</p>
+    <p>© 2026 Micropor. Formerly Tri-Combined Resources.</p>
+  </footer>
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('open'));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    }
+  </script>
+</body>
+</html>

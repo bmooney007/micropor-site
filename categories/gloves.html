@@ -5,43 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gloves | Micropor</title>
   <link rel="stylesheet" href="../css/style.css">
-  <style>
-    .subcats {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 0.75rem;
-      margin: 1.5rem 0 2rem;
-    }
-    .subcats a {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 0.65rem 0.9rem;
-      text-decoration: none;
-      color: #1e293b;
-      font-weight: 500;
-      text-align: center;
-    }
-    .subcats a:hover {
-      border-color: #800000;
-      color: #800000;
-      background: #fdf2f2;
-    }
-  </style>
 </head>
 <body>
   <header>
-    <a href="../index.html">Micropor</a>
-    <nav>
+    <a href="../index.html" class="logo">Micro<span>por</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="mainNav">
       <a href="../index.html">Home</a>
-      <a href="gloves.html">Gloves</a>
-      <a href="respirators.html">Respirators</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="gloves.html" class="active">Gloves</a>
       <a href="cert-kits.html">CERT</a>
+      <a href="../index.html#contact">Contact</a>
     </nav>
   </header>
   <div class="container">
-    <h1>Gloves</h1>
-    <div class="subcats">
+    <p class="breadcrumb"><a href="../index.html">Home</a> → Gloves</p>
+    <div class="page-header">
+      <h1>Gloves</h1>
+      <p>Coated, cut-resistant, disposable, mechanics, welding, drivers, and more.</p>
+    </div>
+    <div class="subcats" style="margin-bottom:2rem;">
       <a href="gloves.html">All</a>
       <a href="coated.html">Coated</a>
       <a href="coated-seamless.html">Coated Seamless</a>
@@ -56,19 +41,34 @@
     </div>
     <div class="grid" id="grid"></div>
   </div>
-  <footer><p>© 2026 Micropor</p></footer>
+  <footer>
+    <p class="phone">Call 801-975-7650</p>
+    <p>© 2026 Micropor. Formerly Tri-Combined Resources.</p>
+  </footer>
   <script src="../js/products.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filtered = products.filter(p => p.category === "gloves");
+      // All glove-related categories
+      const gloveCats = ["coated","coated-seamless","cold-weather","cut-resistant","disposable","drivers","mechanics","welding","work-utility","accessories"];
+      const filtered = products.filter(p => gloveCats.includes(p.category) || p.category === "gloves");
       const grid = document.getElementById("grid");
       grid.innerHTML = filtered.map(p => `
         <div class="card"><div class="card-body">
           <h3>${p.title}</h3>
-          <span class="price">$${p.price}</span>
-          <p><a href="../products/${p.slug}.html">View Details</a></p>
+          <div>
+            <span class="price">$${p.price}</span>
+            ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ""}
+          </div>
+          <p class="code">Code: ${p.code}</p>
+          <a href="../products/${p.slug}.html" class="btn-details">View Details →</a>
         </div></div>`).join("");
     });
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('open'));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heat Stress | Micropor</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">Micro<span>por</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="gloves.html">Gloves</a>
+      <a href="cert-kits.html">CERT</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <p class="breadcrumb"><a href="../index.html">Home</a> → Heat Stress</p>
+    <div class="page-header">
+      <h1>Heat Stress</h1>
+      <p>Cooling products to help manage heat stress on the job.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer>
+    <p class="phone">Call 801-975-7650</p>
+    <p>© 2026 Micropor. Formerly Tri-Combined Resources.</p>
+  </footer>
+  <script src="../js/products.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filtered = products.filter(p => p.category === "heat-stress");
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>Products coming soon</h3><p>Call 801-975-7650 for current availability.</p><a href="tel:8019757650" class="contact-cta">Call Us</a></div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => `
+        <div class="card"><div class="card-body">
+          <h3>${p.title}</h3>
+          <div>
+            <span class="price">$${p.price}</span>
+            ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ""}
+          </div>
+          <p class="code">Code: ${p.code}</p>
+          <a href="../products/${p.slug}.html" class="btn-details">View Details →</a>
+        </div></div>`).join("");
+    });
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('open'));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    }
+  </script>
+</body>
+</html>
