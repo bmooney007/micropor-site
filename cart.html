@@ -6,18 +6,17 @@
   <title>Shopping Cart | Micropor</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .btn-email {
-      display: inline-block;
-      background: #800000;
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 1.5rem;
+    .order-form { max-width: 560px; margin-top: 2rem; }
+    .order-form label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+    .order-form input, .order-form textarea, .order-form select {
+      width: 100%; padding: 0.65rem; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 1rem;
     }
-    .btn-email:hover { background: #9a0000; }
-    .order-note { margin-top: 1rem; color: #64748b; font-size: 0.95rem; }
+    .btn-submit {
+      background: #800000; color: white; border: none; padding: 0.75rem 1.5rem;
+      border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 1rem;
+    }
+    .btn-submit:hover { background: #9a0000; }
+    .success { color: #166534; margin-top: 1rem; display: none; }
   </style>
 </head>
 <body>
@@ -32,11 +31,41 @@
     <h1>Your Cart</h1>
     <div id="cartItems"></div>
     <div id="cartTotal" style="margin-top:1.5rem;font-size:1.25rem;font-weight:700;"></div>
-    <a href="#" id="emailOrderBtn" class="btn-email" style="display:none;">Email This Order</a>
-    <p class="order-note" id="orderNote" style="display:none;">
-      Clicking the button will open your email program with a pre-filled message to tcr@micropor.com.<br>
-      Please add your company name, ship-to address, phone number, and preferred shipping method before sending.
-    </p>
+
+    <form class="order-form" id="orderForm" action="https://getform.io/f/YOUR_FORMINIT_ENDPOINT" method="POST">
+      <h2>Place Your Order</h2>
+      <p>We'll email you an invoice with shipping and a secure Click-to-Pay link.</p>
+
+      <label>Company Name</label>
+      <input type="text" name="company" required>
+
+      <label>Your Name</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Phone</label>
+      <input type="tel" name="phone" required>
+
+      <label>Ship-To Address</label>
+      <textarea name="address" rows="3" required></textarea>
+
+      <label>Preferred Shipping Method</label>
+      <select name="shipping">
+        <option>Ground</option>
+        <option>2-Day</option>
+        <option>Overnight</option>
+        <option>Will Call / Pickup</option>
+      </select>
+
+      <!-- Cart contents will be injected here -->
+      <input type="hidden" name="order_details" id="orderDetails">
+
+      <button type="submit" class="btn-submit">Submit Order Request</button>
+    </form>
+    <div class="success" id="successMsg">Thank you! Your order request has been sent. We'll email your invoice shortly.</div>
+
     <p style="margin-top:2rem;"><a href="index.html">← Continue Shopping</a></p>
   </div>
   <footer><p>© 2026 Micropor</p></footer>
@@ -47,47 +76,43 @@
       const cart = JSON.parse(localStorage.getItem('micropor-cart') || '[]');
       const container = document.getElementById('cartItems');
       const totalEl = document.getElementById('cartTotal');
-      const emailBtn = document.getElementById('emailOrderBtn');
-      const orderNote = document.getElementById('orderNote');
+      const detailsInput = document.getElementById('orderDetails');
 
       if (!cart.length) {
         container.innerHTML = '<p>Your cart is empty.</p>';
         totalEl.textContent = '';
-        emailBtn.style.display = 'none';
-        orderNote.style.display = 'none';
+        document.getElementById('orderForm').style.display = 'none';
         return;
       }
 
       let total = 0;
-      let emailBody = 'Hello,\n\nI would like to place the following order:\n\n';
+      let details = '';
       container.innerHTML = cart.map(item => {
         const qty = item.qty || 1;
         const line = (parseFloat(item.price) * qty).toFixed(2);
         total += parseFloat(line);
-        emailBody += `- ${item.title} (Code: ${item.slug})  Qty: ${qty}  @ $${item.price} = $${line}\n`;
+        details += `${item.title} (Code: ${item.slug})  Qty: ${qty}  @ $${item.price} = $${line}\n`;
         return `<div style="border-bottom:1px solid #e2e8f0;padding:0.75rem 0;">
           <strong>${item.title}</strong> × ${qty}<br>
           $${item.price} each — <strong>$${line}</strong>
         </div>`;
       }).join('');
 
-      emailBody += `\nEstimated Subtotal: $${total.toFixed(2)}\n\n`;
-      emailBody += 'Company Name: \n';
-      emailBody += 'Ship To Address: \n';
-      emailBody += 'Phone Number: \n';
-      emailBody += 'Preferred Shipping Method: \n\n';
-      emailBody += 'Thank you.';
-
+      details += `\nEstimated Subtotal: $${total.toFixed(2)}`;
+      detailsInput.value = details;
       totalEl.textContent = `Estimated Subtotal: $${total.toFixed(2)}`;
-
-      const subject = encodeURIComponent('Order Request from Micropor Website');
-      const body = encodeURIComponent(emailBody);
-      emailBtn.href = `mailto:tcr@micropor.com?subject=${subject}&body=${body}`;
-      emailBtn.style.display = 'inline-block';
-      orderNote.style.display = 'block';
     }
 
     document.addEventListener('DOMContentLoaded', renderCart);
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      // Optional: clear cart after successful submit (Forminit will handle the rest)
+      setTimeout(() => {
+        localStorage.removeItem('micropor-cart');
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('orderForm').style.display = 'none';
+      }, 500);
+    });
   </script>
 </body>
 </html>
