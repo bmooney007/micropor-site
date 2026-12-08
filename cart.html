@@ -37,22 +37,22 @@
       <p>We'll email you an invoice with shipping and a secure Click-to-Pay link.</p>
 
       <label>Company Name</label>
-      <input type="text" name="company" required>
+      <input type="text" name="fi-text-company" required>
 
       <label>Your Name</label>
-      <input type="text" name="name" required>
+      <input type="text" name="fi-text-name" required>
 
       <label>Email</label>
-      <input type="email" name="email" required>
+      <input type="email" name="fi-sender-email" required>
 
       <label>Phone</label>
-      <input type="tel" name="phone" required>
+      <input type="tel" name="fi-text-phone" required>
 
       <label>Ship-To Address</label>
-      <textarea name="address" rows="3" required></textarea>
+      <textarea name="fi-text-address" rows="3" required></textarea>
 
       <label>Preferred Shipping Method</label>
-      <select name="shipping">
+      <select name="fi-text-shipping">
         <option>Ground</option>
         <option>2-Day</option>
         <option>Overnight</option>
@@ -60,7 +60,7 @@
       </select>
 
       <!-- Cart contents will be injected here -->
-      <input type="hidden" name="order_details" id="orderDetails">
+      <input type="hidden" name="fi-text-order-details" id="orderDetails">
 
       <button type="submit" class="btn-submit">Submit Order Request</button>
     </form>
