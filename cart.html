@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopping Cart | Micropor</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .btn-email {
+      display: inline-block;
+      background: #800000;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+    .btn-email:hover { background: #9a0000; }
+    .order-note { margin-top: 1rem; color: #64748b; font-size: 0.95rem; }
+  </style>
 </head>
 <body>
   <header>
@@ -18,8 +32,12 @@
     <h1>Your Cart</h1>
     <div id="cartItems"></div>
     <div id="cartTotal" style="margin-top:1.5rem;font-size:1.25rem;font-weight:700;"></div>
+    <a href="#" id="emailOrderBtn" class="btn-email" style="display:none;">Email This Order</a>
+    <p class="order-note" id="orderNote" style="display:none;">
+      Clicking the button will open your email program with a pre-filled message to tcr@micropor.com.<br>
+      Please add your company name, ship-to address, phone number, and preferred shipping method before sending.
+    </p>
     <p style="margin-top:2rem;"><a href="index.html">← Continue Shopping</a></p>
-    <p>To place an order, call 801-975-7650 or email us with your cart details.</p>
   </div>
   <footer><p>© 2026 Micropor</p></footer>
   <script src="js/products.js"></script>
@@ -29,22 +47,46 @@
       const cart = JSON.parse(localStorage.getItem('micropor-cart') || '[]');
       const container = document.getElementById('cartItems');
       const totalEl = document.getElementById('cartTotal');
+      const emailBtn = document.getElementById('emailOrderBtn');
+      const orderNote = document.getElementById('orderNote');
+
       if (!cart.length) {
         container.innerHTML = '<p>Your cart is empty.</p>';
         totalEl.textContent = '';
+        emailBtn.style.display = 'none';
+        orderNote.style.display = 'none';
         return;
       }
+
       let total = 0;
+      let emailBody = 'Hello,\n\nI would like to place the following order:\n\n';
       container.innerHTML = cart.map(item => {
-        const line = (parseFloat(item.price) * (item.qty || 1)).toFixed(2);
+        const qty = item.qty || 1;
+        const line = (parseFloat(item.price) * qty).toFixed(2);
         total += parseFloat(line);
+        emailBody += `- ${item.title} (Code: ${item.slug})  Qty: ${qty}  @ $${item.price} = $${line}\n`;
         return `<div style="border-bottom:1px solid #e2e8f0;padding:0.75rem 0;">
-          <strong>${item.title}</strong> × ${item.qty || 1}<br>
+          <strong>${item.title}</strong> × ${qty}<br>
           $${item.price} each — <strong>$${line}</strong>
         </div>`;
       }).join('');
-      totalEl.textContent = `Total: $${total.toFixed(2)}`;
+
+      emailBody += `\nEstimated Subtotal: $${total.toFixed(2)}\n\n`;
+      emailBody += 'Company Name: \n';
+      emailBody += 'Ship To Address: \n';
+      emailBody += 'Phone Number: \n';
+      emailBody += 'Preferred Shipping Method: \n\n';
+      emailBody += 'Thank you.';
+
+      totalEl.textContent = `Estimated Subtotal: $${total.toFixed(2)}`;
+
+      const subject = encodeURIComponent('Order Request from Micropor Website');
+      const body = encodeURIComponent(emailBody);
+      emailBtn.href = `mailto:tcr@micropor.com?subject=${subject}&body=${body}`;
+      emailBtn.style.display = 'inline-block';
+      orderNote.style.display = 'block';
     }
+
     document.addEventListener('DOMContentLoaded', renderCart);
   </script>
 </body>
