@@ -32,7 +32,7 @@
     <div id="cartItems"></div>
     <div id="cartTotal" style="margin-top:1.5rem;font-size:1.25rem;font-weight:700;"></div>
 
-    <form class="order-form" id="orderForm" action="https://getform.io/f/YOUR_FORMINIT_ENDPOINT" method="POST">
+    <form class="order-form" id="orderForm" action="https://forminit.com/f/zp8pia04ry7" method="POST">
       <h2>Place Your Order</h2>
       <p>We'll email you an invoice with shipping and a secure Click-to-Pay link.</p>
 
@@ -106,7 +106,6 @@
     document.addEventListener('DOMContentLoaded', renderCart);
 
     document.getElementById('orderForm').addEventListener('submit', function(e) {
-      // Optional: clear cart after successful submit (Forminit will handle the rest)
       setTimeout(() => {
         localStorage.removeItem('micropor-cart');
         document.getElementById('successMsg').style.display = 'block';
