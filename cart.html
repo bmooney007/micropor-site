@@ -17,6 +17,10 @@
     }
     .btn-submit:hover { background: #9a0000; }
     .success { color: #166534; margin-top: 1rem; display: none; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1rem; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid #e2e8f0; }
+    .qty-input { width: 60px; padding: 0.35rem; text-align: center; }
+    .btn-remove { background: none; border: none; color: #dc2626; cursor: pointer; font-size: 0.9rem; }
+    .btn-remove:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -59,7 +63,6 @@
         <option>Will Call / Pickup</option>
       </select>
 
-      <!-- Cart contents will be injected here -->
       <input type="hidden" name="fi-text-order-details" id="orderDetails">
 
       <button type="submit" class="btn-submit">Submit Order Request</button>
@@ -72,44 +75,83 @@
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
   <script>
+    function getCart() {
+      return JSON.parse(localStorage.getItem('micropor-cart') || '[]');
+    }
+    function saveCart(cart) {
+      localStorage.setItem('micropor-cart', JSON.stringify(cart));
+      if (typeof updateCartCount === 'function') updateCartCount();
+    }
+
     function renderCart() {
-      const cart = JSON.parse(localStorage.getItem('micropor-cart') || '[]');
+      const cart = getCart();
       const container = document.getElementById('cartItems');
       const totalEl = document.getElementById('cartTotal');
       const detailsInput = document.getElementById('orderDetails');
+      const form = document.getElementById('orderForm');
 
       if (!cart.length) {
         container.innerHTML = '<p>Your cart is empty.</p>';
         totalEl.textContent = '';
-        document.getElementById('orderForm').style.display = 'none';
+        form.style.display = 'none';
         return;
       }
+      form.style.display = 'block';
 
       let total = 0;
       let details = '';
-      container.innerHTML = cart.map(item => {
+      container.innerHTML = cart.map((item, index) => {
         const qty = item.qty || 1;
         const line = (parseFloat(item.price) * qty).toFixed(2);
         total += parseFloat(line);
         details += `${item.title} (Code: ${item.slug})  Qty: ${qty}  @ $${item.price} = $${line}\n`;
-        return `<div style="border-bottom:1px solid #e2e8f0;padding:0.75rem 0;">
-          <strong>${item.title}</strong> × ${qty}<br>
-          $${item.price} each — <strong>$${line}</strong>
+        return `<div class="cart-item">
+          <div><strong>${item.title}</strong><br><span style="color:#64748b;font-size:0.9rem;">$${item.price} each</span></div>
+          <input type="number" class="qty-input" min="1" value="${qty}" data-index="${index}">
+          <strong>$${line}</strong>
+          <button class="btn-remove" data-index="${index}">Remove</button>
         </div>`;
       }).join('');
 
       details += `\nEstimated Subtotal: $${total.toFixed(2)}`;
       detailsInput.value = details;
       totalEl.textContent = `Estimated Subtotal: $${total.toFixed(2)}`;
+
+      // Quantity change
+      container.querySelectorAll('.qty-input').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const idx = parseInt(e.target.dataset.index);
+          let newQty = parseInt(e.target.value) || 1;
+          if (newQty < 1) newQty = 1;
+          const cart = getCart();
+          cart[idx].qty = newQty;
+          saveCart(cart);
+          renderCart();
+        });
+      });
+
+      // Remove
+      container.querySelectorAll('.btn-remove').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = parseInt(e.target.dataset.index);
+          const cart = getCart();
+          cart.splice(idx, 1);
+          saveCart(cart);
+          renderCart();
+        });
+      });
     }
 
     document.addEventListener('DOMContentLoaded', renderCart);
 
-    document.getElementById('orderForm').addEventListener('submit', function(e) {
+    document.getElementById('orderForm').addEventListener('submit', function() {
       setTimeout(() => {
         localStorage.removeItem('micropor-cart');
+        if (typeof updateCartCount === 'function') updateCartCount();
         document.getElementById('successMsg').style.display = 'block';
         document.getElementById('orderForm').style.display = 'none';
+        document.getElementById('cartItems').innerHTML = '';
+        document.getElementById('cartTotal').textContent = '';
       }, 500);
     });
   </script>
