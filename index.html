@@ -3,9 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Micropor | Safety & Industrial Supplies</title>
-  <meta name="description" content="Micropor supplies quality safety products, gloves, respirators, CERT kits, packaging, and industrial supplies. Formerly Tri-Combined Resources.">
+  <title>Micropor | Safety & Industrial Supplies | Salt Lake City, UT</title>
+  <meta name="description" content="Micropor supplies quality safety products, gloves, respirators, CERT kits, packaging, and industrial supplies. Formerly Tri-Combined Resources. Serving Utah since 1988.">
+  <meta name="keywords" content="safety supplies, gloves, respirators, CERT kits, industrial supplies, Salt Lake City, Micropor">
+  <meta property="og:title" content="Micropor | Safety & Industrial Supplies">
+  <meta property="og:description" content="Quality gloves, respirators, CERT kits, packaging, and more — serving Utah and beyond since 1988.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bmooney007.github.io/micropor-site/">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .search-box { margin: 1.5rem 0 2rem; }
+    .search-box input {
+      width: 100%;
+      max-width: 480px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: #800000; }
+    #searchResults { margin-top: 1.5rem; }
+  </style>
 </head>
 <body>
   <header>
@@ -28,6 +47,11 @@
       <h1>Safety & Industrial Supplies</h1>
       <p>Quality gloves, respirators, CERT kits, packaging, and more — serving Utah and beyond since 1988.</p>
     </div>
+
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search products by name, code, or category..." autocomplete="off">
+    </div>
+    <div class="grid" id="searchResults" style="display:none;"></div>
 
     <div class="category-section" id="safety">
       <h2>Safety Products</h2>
@@ -89,7 +113,6 @@
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
   <script>
-    // Mobile nav toggle
     const toggle = document.getElementById('navToggle');
     const nav = document.getElementById('mainNav');
     if (toggle && nav) {
