@@ -7,6 +7,9 @@ function renderProducts(list, containerId) {
   }
   container.innerHTML = list.map(p => `
     <div class="card">
+      <div class="card-img-placeholder">
+        <span>Image</span>
+      </div>
       <div class="card-body">
         <h3>${p.title}</h3>
         <div>
@@ -14,10 +17,24 @@ function renderProducts(list, containerId) {
           ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ''}
         </div>
         <p class="code">Code: ${p.code}</p>
-        <a href="products/${p.slug}.html" class="btn-details">View Details →</a>
+        <div class="card-actions">
+          <a href="products/${p.slug}.html" class="btn-details">View Details →</a>
+          <button class="btn-add-cart" data-slug="${p.slug}" data-title="${p.title.replace(/"/g, '"')}" data-price="${p.price}">Add to Cart</button>
+        </div>
       </div>
     </div>
   `).join('');
+
+  // Attach cart buttons
+  container.querySelectorAll('.btn-add-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      addToCart({
+        slug: btn.dataset.slug,
+        title: btn.dataset.title,
+        price: btn.dataset.price
+      });
+    });
+  });
 }
 
 function searchProducts(query) {
@@ -31,7 +48,39 @@ function searchProducts(query) {
   );
 }
 
+// Simple cart using localStorage
+function getCart() {
+  return JSON.parse(localStorage.getItem('micropor-cart') || '[]');
+}
+
+function saveCart(cart) {
+  localStorage.setItem('micropor-cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function addToCart(item) {
+  const cart = getCart();
+  const existing = cart.find(i => i.slug === item.slug);
+  if (existing) {
+    existing.qty = (existing.qty || 1) + 1;
+  } else {
+    cart.push({ ...item, qty: 1 });
+  }
+  saveCart(cart);
+  alert(`Added "${item.title}" to cart`);
+}
+
+function updateCartCount() {
+  const countEl = document.getElementById('cartCount');
+  if (countEl) {
+    const total = getCart().reduce((sum, i) => sum + (i.qty || 1), 0);
+    countEl.textContent = total;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  updateCartCount();
+
   // Featured products on homepage
   if (document.getElementById('featured') && typeof products !== 'undefined') {
     const featured = products
