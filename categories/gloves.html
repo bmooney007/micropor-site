@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gloves | Micropor</title>
+  <title>Safety Gloves | Coated, Cut Resistant, Mechanics & More | Micropor</title>
+  <meta name="description" content="Shop safety gloves at Micropor: coated, cut-resistant, disposable, mechanics, welding, drivers, and work gloves. Quality industrial supplies since 1988.">
+  <meta property="og:title" content="Safety Gloves | Micropor">
+  <meta property="og:description" content="Coated, cut-resistant, disposable, mechanics, welding, and more safety gloves.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -48,7 +52,6 @@
   <script src="../js/products.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // All glove-related categories
       const gloveCats = ["coated","coated-seamless","cold-weather","cut-resistant","disposable","drivers","mechanics","welding","work-utility","accessories"];
       const filtered = products.filter(p => gloveCats.includes(p.category) || p.category === "gloves");
       const grid = document.getElementById("grid");
