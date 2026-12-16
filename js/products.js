@@ -598,5 +598,142 @@ const products = [
     code: "CER-BP-DXL",
     category: "cert-packs-bags",
     description: "Deluxe CERT Backpack with multiple compartments and CERT logo."
+  },
+
+  // CERT Basic Gear (from archived TCR site)
+  {
+    slug: "cer-lightstick-green",
+    title: "Light Stick, Green, 12 hour, 6 inch",
+    price: "1.39",
+    listPrice: "3.49",
+    code: "CER-LIGHTSTICK-GREEN",
+    category: "cert-basic-gear",
+    description: "Green 12-hour light stick, 6 inch. Essential for low-light CERT operations."
+  },
+  {
+    slug: "cer-chinstrap",
+    title: "Chin Strap for Hard Hat (hard hat not included)",
+    price: "1.89",
+    listPrice: "4.29",
+    code: "CER-CHINSTRAP",
+    category: "cert-basic-gear",
+    description: "Chin strap for hard hat. Hard hat not included."
+  },
+  {
+    slug: "cer-chinstrap-guard",
+    title: "Chin Strap with Chin Guard, for use with hard hat",
+    price: "2.15",
+    listPrice: "4.49",
+    code: "CER-CHINSTRAP-GUARD",
+    category: "cert-basic-gear",
+    description: "Chin strap with chin guard for hard hat (hard hat not included)."
+  },
+  {
+    slug: "cer-visitor-specs",
+    title: "Safety Glass, Clear Lens, Visitor Spec, Fits Over Prescription Glasses",
+    price: "2.59",
+    listPrice: "4.09",
+    code: "CER-VISITOR-SPECS",
+    category: "cert-basic-gear",
+    description: "Visitor safety glasses with clear lens. Fits over prescription glasses."
+  },
+  {
+    slug: "cer-goggle-direct",
+    title: "Safety Goggle, Clear Lens, Direct Vent",
+    price: "2.59",
+    listPrice: "4.09",
+    code: "CER-GOGGLE-DIRECT",
+    category: "cert-basic-gear",
+    description: "Safety goggles with clear lens and direct vent."
+  },
+  {
+    slug: "cer-goggle-indirect",
+    title: "Safety Goggle, Splash Guard, Clear Lens, Indirect Vent, Anti-Fog",
+    price: "2.89",
+    listPrice: "4.49",
+    code: "CER-GOGGLE-INDIRECT",
+    category: "cert-basic-gear",
+    description: "Splash guard safety goggles with clear anti-fog lens and indirect vent."
+  },
+  {
+    slug: "cer-utility-glove",
+    title: "Work glove utility, leather palm, canvas back",
+    price: "3.18",
+    listPrice: "5.99",
+    code: "CER-UTILITY-GLOVE",
+    category: "cert-basic-gear",
+    description: "Utility work glove with leather palm and canvas back."
+  },
+  {
+    slug: "cer-vest-mxl",
+    title: "CERT imprinted, Hi-Viz Green Mesh Vest, Size: Unisize (M-XL)",
+    price: "7.60",
+    listPrice: "14.99",
+    code: "CER-VEST-MXL",
+    category: "cert-basic-gear",
+    description: "CERT imprinted high-visibility green mesh vest. Size Unisize (M-XL)."
+  },
+  {
+    slug: "cer-vest-2x3x",
+    title: "CERT Imprinted, Hi-Viz Green Mesh Vest, Size: 2X-3X",
+    price: "8.60",
+    listPrice: "16.99",
+    code: "CER-VEST-2X3X",
+    category: "cert-basic-gear",
+    description: "CERT imprinted high-visibility green mesh vest. Size 2X-3X."
+  },
+  {
+    slug: "cer-dust-mask",
+    title: "Disposable Dust Masks - Nuisance Level, Box of 50",
+    price: "9.88",
+    listPrice: "15.99",
+    code: "CER-DUST-MASK",
+    category: "cert-basic-gear",
+    description: "Disposable nuisance-level dust masks. Box of 50."
+  },
+  {
+    slug: "cer-hardhat-green",
+    title: "Hard Hat, Green, with CERT imprint on sides in white",
+    price: "9.92",
+    listPrice: "18.99",
+    code: "CER-HARDHAT-GREEN",
+    category: "cert-basic-gear",
+    description: "Green hard hat with CERT imprint on the sides in white."
+  },
+  {
+    slug: "cer-incident-vest",
+    title: "Incident Command Vest",
+    price: "16.39",
+    listPrice: "22.99",
+    code: "CER-INCIDENT-VEST",
+    category: "cert-basic-gear",
+    description: "Incident Command Vest for CERT team leadership and organization."
+  },
+  {
+    slug: "cer-bp-5c-basic",
+    title: "CERT Backpack, 5 compartments, with CERT logo",
+    price: "24.59",
+    listPrice: "45.99",
+    code: "CER-BP-5C-BASIC",
+    category: "cert-basic-gear",
+    description: "CERT Backpack with 5 compartments and CERT logo."
+  },
+  {
+    slug: "cer-cargo-bag",
+    title: "CERT Cargo or Duffel Bag, with shoulder strap, 2 zipper pockets",
+    price: "25.49",
+    listPrice: "46.99",
+    code: "CER-CARGO-BAG",
+    category: "cert-basic-gear",
+    description: "CERT Cargo or Duffel Bag with shoulder strap and 2 zipper pockets."
+  },
+  {
+    slug: "cer-bp-deluxe",
+    title: "CERT Backpack, deluxe model, with multiple compartments & CERT logo",
+    price: "48.95",
+    listPrice: "74.99",
+    code: "CER-BP-DELUXE",
+    category: "cert-basic-gear",
+    description: "Deluxe CERT Backpack with multiple compartments and CERT logo."
   }
 ];
