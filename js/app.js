@@ -36,9 +36,10 @@ function extractUoM(product) {
 
   // Fallback based on common product types
   if (/glove/i.test(product.title)) return 'Pair';
-  if (/vest|hard hat|respirator|flashlight|goggle|glass|cap|cover|towel|stick|strap/i.test(product.title)) return 'Each';
+  if (/vest|hard hat|respirator|flashlight|goggle|glass|cap|cover|towel|stick|strap|backpack|bag|ear muff|earmuff|sanitizer/i.test(product.title)) return 'Each';
 
-  return null; // undetermined
+  // Default for anything still undetermined
+  return 'Each';
 }
 
 function renderProducts(list, containerId) {
@@ -51,7 +52,6 @@ function renderProducts(list, containerId) {
 
   container.innerHTML = list.map(p => {
     const uom = extractUoM(p);
-    const uomDisplay = uom ? uom : 'UoM: —';
     return `
     <div class="card">
       <div class="card-img-placeholder">
@@ -64,7 +64,7 @@ function renderProducts(list, containerId) {
           ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ''}
         </div>
         <p class="code">Code: ${p.code}</p>
-        <p class="uom" style="font-size:0.9rem;color:#64748b;margin:0.25rem 0;">UoM: ${uomDisplay}</p>
+        <p class="uom" style="font-size:0.9rem;color:#64748b;margin:0.25rem 0;">UoM: ${uom}</p>
         <div class="card-actions" style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <a href="${getProductPath(p.slug)}" class="btn-details">View Details →</a>
           <div style="display:flex;align-items:center;gap:0.35rem;">
@@ -76,7 +76,6 @@ function renderProducts(list, containerId) {
     </div>`;
   }).join('');
 
-  // Attach cart buttons (use qty from the bubble next to it)
   container.querySelectorAll('.btn-add-cart').forEach(btn => {
     btn.addEventListener('click', () => {
       const slug = btn.dataset.slug;
