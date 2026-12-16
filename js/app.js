@@ -6,7 +6,15 @@ function getProductPath(slug) {
   return 'products/' + slug + '.html';
 }
 
-// Try to extract Unit of Measure from title + description
+function getProductImage(product) {
+  // Volusion CDN pattern: {CODE}-2T.jpg
+  if (product.code) {
+    const code = product.code.replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+    return `https://cdn4.volusion.store/nrvuj-wcunv/v/vspfiles/photos/${code}-2T.jpg`;
+  }
+  return null;
+}
+
 function extractUoM(product) {
   const text = ((product.title || '') + ' ' + (product.description || '')).toLowerCase();
 
@@ -34,11 +42,9 @@ function extractUoM(product) {
     }
   }
 
-  // Fallback based on common product types
   if (/glove/i.test(product.title)) return 'Pair';
   if (/vest|hard hat|respirator|flashlight|goggle|glass|cap|cover|towel|stick|strap|backpack|bag|ear muff|earmuff|sanitizer/i.test(product.title)) return 'Each';
 
-  // Default for anything still undetermined
   return 'Each';
 }
 
@@ -52,11 +58,15 @@ function renderProducts(list, containerId) {
 
   container.innerHTML = list.map(p => {
     const uom = extractUoM(p);
+    const imgUrl = getProductImage(p);
+    const imgHtml = imgUrl
+      ? `<img src="${imgUrl}" alt="${p.title.replace(/"/g, '"')}" style="width:100%;height:160px;object-fit:contain;background:#f8fafc;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="card-img-placeholder" style="display:none;"><span>Image</span></div>`
+      : `<div class="card-img-placeholder"><span>Image</span></div>`;
+
     return `
     <div class="card">
-      <div class="card-img-placeholder">
-        <span>Image</span>
-      </div>
+      ${imgHtml}
       <div class="card-body">
         <h3>${p.title}</h3>
         <div>
