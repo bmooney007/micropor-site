@@ -1,10 +1,44 @@
 function getProductPath(slug) {
-  // Adjust relative path based on current location
   const path = window.location.pathname;
   if (path.includes('/categories/') || path.includes('/products/')) {
     return '../products/' + slug + '.html';
   }
   return 'products/' + slug + '.html';
+}
+
+// Try to extract Unit of Measure from title + description
+function extractUoM(product) {
+  const text = ((product.title || '') + ' ' + (product.description || '')).toLowerCase();
+
+  const patterns = [
+    { re: /(\d+)\s*ea\s*\/?\s*case|(\d+)\s*\/\s*case|(\d+)\s*per\s*case|case\s*of\s*(\d+)/i, label: 'Case' },
+    { re: /(\d+)\s*\/\s*cs|(\d+)\s*cs\b|case\s*of\s*(\d+)/i, label: 'Case' },
+    { re: /box\s*of\s*(\d+)|(\d+)\s*\/\s*box|(\d+)\s*per\s*box/i, label: 'Box' },
+    { re: /(\d+)\s*pr\s*\/?\s*bx|(\d+)\s*pairs?\s*\/?\s*box|(\d+)\s*pr\/bx/i, label: 'Box' },
+    { re: /(\d+)\s*\/\s*bag|(\d+)\s*each\s*\/?\s*bag|(\d+)\s*ea\s*\/?\s*bag/i, label: 'Bag' },
+    { re: /(\d+)\s*roll/i, label: 'Roll' },
+    { re: /pair|\bpr\b/i, label: 'Pair' },
+    { re: /\bkit\b/i, label: 'Kit' },
+    { re: /\boz\b|ounce/i, label: 'Each' },
+    { re: /\bea\b|each/i, label: 'Each' }
+  ];
+
+  for (const p of patterns) {
+    const m = text.match(p.re);
+    if (m) {
+      const qty = m[1] || m[2] || m[3] || m[4];
+      if (qty && (p.label === 'Case' || p.label === 'Box' || p.label === 'Bag')) {
+        return `${qty} / ${p.label}`;
+      }
+      return p.label;
+    }
+  }
+
+  // Fallback based on common product types
+  if (/glove/i.test(product.title)) return 'Pair';
+  if (/vest|hard hat|respirator|flashlight|goggle|glass|cap|cover|towel|stick|strap/i.test(product.title)) return 'Each';
+
+  return null; // undetermined
 }
 
 function renderProducts(list, containerId) {
@@ -14,7 +48,11 @@ function renderProducts(list, containerId) {
     container.innerHTML = '<div class="empty-state"><h3>No products found</h3><p>Try a different search or call us at 801-975-7650.</p></div>';
     return;
   }
-  container.innerHTML = list.map(p => `
+
+  container.innerHTML = list.map(p => {
+    const uom = extractUoM(p);
+    const uomDisplay = uom ? uom : 'UoM: —';
+    return `
     <div class="card">
       <div class="card-img-placeholder">
         <span>Image</span>
@@ -26,22 +64,30 @@ function renderProducts(list, containerId) {
           ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ''}
         </div>
         <p class="code">Code: ${p.code}</p>
-        <div class="card-actions">
+        <p class="uom" style="font-size:0.9rem;color:#64748b;margin:0.25rem 0;">UoM: ${uomDisplay}</p>
+        <div class="card-actions" style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <a href="${getProductPath(p.slug)}" class="btn-details">View Details →</a>
-          <button class="btn-add-cart" data-slug="${p.slug}" data-title="${p.title.replace(/"/g, '"')}" data-price="${p.price}">Add to Cart</button>
+          <div style="display:flex;align-items:center;gap:0.35rem;">
+            <input type="number" class="qty-bubble" min="1" value="1" data-slug="${p.slug}" style="width:52px;padding:0.35rem;text-align:center;border:1px solid #e2e8f0;border-radius:6px;">
+            <button class="btn-add-cart" data-slug="${p.slug}" data-title="${p.title.replace(/"/g, '"')}" data-price="${p.price}">Add to Cart</button>
+          </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
-  // Attach cart buttons
+  // Attach cart buttons (use qty from the bubble next to it)
   container.querySelectorAll('.btn-add-cart').forEach(btn => {
     btn.addEventListener('click', () => {
+      const slug = btn.dataset.slug;
+      const qtyInput = container.querySelector(`.qty-bubble[data-slug="${slug}"]`);
+      let qty = parseInt(qtyInput && qtyInput.value) || 1;
+      if (qty < 1) qty = 1;
       addToCart({
-        slug: btn.dataset.slug,
+        slug: slug,
         title: btn.dataset.title,
         price: btn.dataset.price
-      });
+      }, qty);
     });
   });
 }
@@ -57,7 +103,6 @@ function searchProducts(query) {
   );
 }
 
-// Simple cart using localStorage
 function getCart() {
   return JSON.parse(localStorage.getItem('micropor-cart') || '[]');
 }
@@ -67,16 +112,16 @@ function saveCart(cart) {
   updateCartCount();
 }
 
-function addToCart(item) {
+function addToCart(item, qty = 1) {
   const cart = getCart();
   const existing = cart.find(i => i.slug === item.slug);
   if (existing) {
-    existing.qty = (existing.qty || 1) + 1;
+    existing.qty = (existing.qty || 1) + qty;
   } else {
-    cart.push({ ...item, qty: 1 });
+    cart.push({ ...item, qty: qty });
   }
   saveCart(cart);
-  alert(`Added "${item.title}" to cart`);
+  alert(`Added ${qty} × "${item.title}" to cart`);
 }
 
 function updateCartCount() {
@@ -90,7 +135,6 @@ function updateCartCount() {
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
 
-  // Featured products on homepage
   if (document.getElementById('featured') && typeof products !== 'undefined') {
     const featured = products
       .filter(p => p.listPrice && parseFloat(p.listPrice) > parseFloat(p.price) * 1.15)
@@ -98,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProducts(featured.length ? featured : products.slice(0, 6), 'featured');
   }
 
-  // Search functionality
   const searchInput = document.getElementById('searchInput');
   const searchResults = document.getElementById('searchResults');
   if (searchInput && searchResults) {
