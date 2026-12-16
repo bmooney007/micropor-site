@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CERT Basic Gear | Micropor</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">Micro<span>por</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#cert">CERT</a>
+      <a href="../cart.html">Cart (<span id="cartCount">0</span>)</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <p class="breadcrumb"><a href="../index.html">Home</a> → CERT Basic Gear</p>
+    <div class="page-header">
+      <h1>CERT Basic Gear</h1>
+      <p>Essential gear and equipment for Community Emergency Response Teams.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer>
+    <p class="phone">Call 801-975-7650</p>
+    <p>© 2026 Micropor</p>
+  </footer>
+  <script src="../js/products.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filtered = products.filter(p => p.category === "cert-basic-gear");
+      renderProducts(filtered, "grid");
+    });
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('open'));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    }
+  </script>
+</body>
+</html>
