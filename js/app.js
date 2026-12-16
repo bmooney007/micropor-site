@@ -1,3 +1,12 @@
+function getProductPath(slug) {
+  // Adjust relative path based on current location
+  const path = window.location.pathname;
+  if (path.includes('/categories/') || path.includes('/products/')) {
+    return '../products/' + slug + '.html';
+  }
+  return 'products/' + slug + '.html';
+}
+
 function renderProducts(list, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -18,7 +27,7 @@ function renderProducts(list, containerId) {
         </div>
         <p class="code">Code: ${p.code}</p>
         <div class="card-actions">
-          <a href="products/${p.slug}.html" class="btn-details">View Details →</a>
+          <a href="${getProductPath(p.slug)}" class="btn-details">View Details →</a>
           <button class="btn-add-cart" data-slug="${p.slug}" data-title="${p.title.replace(/"/g, '"')}" data-price="${p.price}">Add to Cart</button>
         </div>
       </div>
