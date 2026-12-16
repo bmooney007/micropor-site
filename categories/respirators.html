@@ -21,6 +21,7 @@
       <a href="../index.html#safety">Safety</a>
       <a href="gloves.html">Gloves</a>
       <a href="cert-kits.html">CERT</a>
+      <a href="../cart.html">Cart (<span id="cartCount">0</span>)</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </header>
@@ -37,24 +38,11 @@
     <p>© 2026 Micropor. Formerly Tri-Combined Resources.</p>
   </footer>
   <script src="../js/products.js"></script>
+  <script src="../js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const filtered = products.filter(p => p.category === "respirators");
-      const grid = document.getElementById("grid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state"><h3>Products coming soon</h3><p>Call 801-975-7650 for current availability.</p><a href="tel:8019757650" class="contact-cta">Call Us</a></div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(p => `
-        <div class="card"><div class="card-body">
-          <h3>${p.title}</h3>
-          <div>
-            <span class="price">$${p.price}</span>
-            ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ""}
-          </div>
-          <p class="code">Code: ${p.code}</p>
-          <a href="../products/${p.slug}.html" class="btn-details">View Details →</a>
-        </div></div>`).join("");
+      renderProducts(filtered, "grid");
     });
     const toggle = document.getElementById('navToggle');
     const nav = document.getElementById('mainNav');
