@@ -96,15 +96,6 @@ const products = [
   },
   // Disposable
   {
-    slug: "glo-nbgppfg",
-    title: "Nitrile Disposable Gloves - Powder Free",
-    price: "8.99",
-    listPrice: "12.99",
-    code: "GLO-NBGPPFG",
-    category: "disposable",
-    description: "Powder free nitrile disposable gloves. Box of 100."
-  },
-  {
     slug: "glo-2015w",
     title: "Black Disposable Nitrile Gloves",
     price: "7.49",
@@ -198,15 +189,6 @@ const products = [
     category: "respirators",
     description: "3M 7500 SERIES HALF FACEPIECE RESPIRATOR"
   },
-  {
-    slug: "clo-c2930j",
-    title: "Adjustable HI VIZ Safety Vests",
-    price: "14.89",
-    listPrice: "21.99",
-    code: "CLO-C2930J-C2931J",
-    category: "safety-vests",
-    description: "EXPANDABLE VEST. 100% ANSI certified ultra-lightweight fluorescent polyester mesh."
-  },
   // Bouffants, Caps & Covers
   {
     slug: "clo-15440",
@@ -291,15 +273,6 @@ const products = [
     description: "Compact Simply Sheila 9 LED flashlight."
   },
   // Heat Stress
-  {
-    slug: "clon-396-602b",
-    title: "Evaporative Cooling Towel",
-    price: "5.65",
-    listPrice: "10.99",
-    code: "CLON-396-602B",
-    category: "heat-stress",
-    description: "Evaporative cooling towel for heat stress relief. Stay cool in hot environments."
-  },
   // Tools
   {
     slug: "pai-245",
@@ -459,24 +432,6 @@ const products = [
   },
   // Hearing Protection
   {
-    slug: "ear-14311",
-    title: "DURAPLUG Foam Tapered Ear Plugs Corded, NRR 32dB, 100 PR/BX",
-    price: "14.49",
-    listPrice: "34.99",
-    code: "EAR-14311",
-    category: "hearing-protection",
-    description: "DURAPLUG Foam Tapered Ear Plugs, Corded, NRR 32dB. Box of 100 pairs."
-  },
-  {
-    slug: "ear-1437y",
-    title: "Ear Muff Foldable Lightweight Design NRR 34 dB",
-    price: "12.55",
-    listPrice: "25.10",
-    code: "EAR-1437Y",
-    category: "hearing-protection",
-    description: "Foldable lightweight ear muffs with NRR 34 dB protection."
-  },
-  {
     slug: "ear-247-h6a-v",
     title: "OPTIME 95 Earmuffs, 21dB",
     price: "16.29",
@@ -486,24 +441,6 @@ const products = [
     description: "OPTIME 95 Earmuffs providing 21dB noise reduction."
   },
   // Packaging - Poly Bags
-  {
-    slug: "m-pol-10g-076015",
-    title: "Low Density Gusset Bags - 1,000/case",
-    price: "33.99",
-    listPrice: null,
-    code: "M-POL-10G-076015",
-    category: "poly-bags",
-    description: "Low Density Gusset Bags. 1,000 per case."
-  },
-  {
-    slug: "m-pol-f40508",
-    title: "5x8 Clear Line Single Track Seal Top Bags - 1,000/case",
-    price: "45.51",
-    listPrice: "65.00",
-    code: "M-POL-F40508",
-    category: "poly-bags",
-    description: "5x8 Clear Line Single Track Seal Top Bags. 1,000 per case."
-  },
   // Packaging - Cable Ties
   {
     slug: "aa-cab-s145-50-nat",
