@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Micropor</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">Micro<span>por</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="../cart.html">Cart (<span id="cartCount">0</span>)</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container" id="productContainer">
+    <p class="breadcrumb"><a href="../index.html">Home</a> → Product</p>
+    <div id="productContent">
+      <p>Loading…</p>
+    </div>
+  </div>
+
+  <footer>
+    <p class="phone">Call 801-975-7650</p>
+    <p>© 2026 Micropor. Formerly Tri-Combined Resources.</p>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+      const container = document.getElementById("productContent");
+
+      if (!slug || typeof products === "undefined") {
+        container.innerHTML = '<div class="empty-state"><h3>Product not found</h3><p><a href="../index.html">Return home</a></p></div>';
+        return;
+      }
+
+      const product = products.find(p => p.slug === slug);
+      if (!product) {
+        container.innerHTML = '<div class="empty-state"><h3>Product not found</h3><p><a href="../index.html">Return home</a></p></div>';
+        return;
+      }
+
+      document.title = product.title + " | Micropor";
+
+      const uom = typeof extractUoM === "function" ? extractUoM(product) : "Each";
+      const imgUrl = typeof getProductImage === "function" ? getProductImage(product) : null;
+
+      container.innerHTML = `
+        <div class="page-header">
+          <h1>${product.title}</h1>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+          <div>
+            ${imgUrl
+              ? `<img src="${imgUrl}" alt="${product.title}" style="width:100%;max-height:360px;object-fit:contain;background:#f8fafc;border-radius:8px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                 <div class="card-img-placeholder" style="display:none;height:280px;"><span>Image</span></div>`
+              : `<div class="card-img-placeholder" style="height:280px;"><span>Image</span></div>`}
+          </div>
+          <div>
+            <p class="code" style="font-size:1rem;">Code: ${product.code}</p>
+            <p class="uom" style="color:#64748b;margin:0.5rem 0;">UoM: ${uom}</p>
+            <div style="font-size:1.6rem;margin:1rem 0;">
+              <span class="price">$${product.price}</span>
+              ${product.listPrice ? `<span class="list-price">$${product.listPrice}</span>` : ""}
+            </div>
+            <p style="line-height:1.6;margin:1rem 0;">${product.description || ""}</p>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-top:1.5rem;">
+              <input type="number" id="detailQty" min="1" value="1" style="width:60px;padding:0.4rem;text-align:center;border:1px solid #e2e8f0;border-radius:6px;">
+              <button class="btn-add-cart" id="detailAddBtn">Add to Cart</button>
+            </div>
+            <p style="margin-top:1.5rem;"><a href="javascript:history.back()" class="btn-details">← Back</a></p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detailAddBtn").addEventListener("click", () => {
+        const qty = Math.max(1, parseInt(document.getElementById("detailQty").value) || 1);
+        addToCart({
+          slug: product.slug,
+          title: product.title,
+          price: product.price
+        }, qty);
+      });
+    });
+
+    const toggle = document.getElementById("navToggle");
+    const nav = document.getElementById("mainNav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", () => nav.classList.toggle("open"));
+      nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+    }
+  </script>
+</body>
+</html>
