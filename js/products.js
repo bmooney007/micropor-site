@@ -125,12 +125,12 @@ const products = [
   },
   {
     slug: "glo-6004",
-    title: "Welding Gauntlet Gloves",
+    title: "Welding Gauntlet Gloves - Size Small",
     price: "22.50",
     listPrice: "29.99",
     code: "GLO-6004",
     category: "welding",
-    description: "Gauntlet style welding gloves with reinforced palm."
+    description: "Gauntlet style welding gloves with reinforced palm. Size Small."
   },
   // Work & Utility
   {
