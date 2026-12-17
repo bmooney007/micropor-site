@@ -1,13 +1,12 @@
 function getProductPath(slug) {
   const path = window.location.pathname;
   if (path.includes('/categories/') || path.includes('/products/')) {
-    return '../products/' + slug + '.html';
+    return '../products/product.html?slug=' + encodeURIComponent(slug);
   }
-  return 'products/' + slug + '.html';
+  return 'products/product.html?slug=' + encodeURIComponent(slug);
 }
 
 function getProductImage(product) {
-  // Volusion CDN pattern: {CODE}-2T.jpg
   if (product.code) {
     const code = product.code.replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
     return `https://cdn4.volusion.store/nrvuj-wcunv/v/vspfiles/photos/${code}-2T.jpg`;
