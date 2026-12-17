@@ -125,12 +125,12 @@ const products = [
   },
   {
     slug: "glo-6004",
-    title: "Welding Gauntlet Gloves - Size Small",
+    title: "GOLDEN GRAIN LEATHER DRIVER W/ PULL STRAP SMALL",
     price: "22.50",
     listPrice: "29.99",
     code: "GLO-6004",
     category: "welding",
-    description: "Gauntlet style welding gloves with reinforced palm. Size Small."
+    description: "Golden grain leather driver glove with pull strap. Size Small."
   },
   // Work & Utility
   {
