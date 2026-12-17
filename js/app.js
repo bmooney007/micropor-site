@@ -6,12 +6,19 @@ function getProductPath(slug) {
   return 'products/product.html?slug=' + encodeURIComponent(slug);
 }
 
-function getProductImage(product) {
-  if (product.code) {
-    const code = product.code.replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
-    return `https://cdn4.volusion.store/nrvuj-wcunv/v/vspfiles/photos/${code}-2T.jpg`;
+function getImageBasePath() {
+  const path = window.location.pathname;
+  if (path.includes('/categories/') || path.includes('/products/')) {
+    return '../images/products/';
   }
-  return null;
+  return 'images/products/';
+}
+
+function getProductImage(product) {
+  // Prefer local image named by slug
+  const base = getImageBasePath();
+  const local = base + product.slug.toLowerCase() + '.jpg';
+  return local;
 }
 
 function extractUoM(product) {
@@ -58,10 +65,8 @@ function renderProducts(list, containerId) {
   container.innerHTML = list.map(p => {
     const uom = extractUoM(p);
     const imgUrl = getProductImage(p);
-    const imgHtml = imgUrl
-      ? `<img src="${imgUrl}" alt="${p.title.replace(/"/g, '"')}" style="width:100%;height:160px;object-fit:contain;background:#f8fafc;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-         <div class="card-img-placeholder" style="display:none;"><span>Image</span></div>`
-      : `<div class="card-img-placeholder"><span>Image</span></div>`;
+    const imgHtml = `<img src="${imgUrl}" alt="${p.title.replace(/"/g, '"')}" style="width:100%;height:160px;object-fit:contain;background:#f8fafc;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="card-img-placeholder" style="display:none;"><span>Image</span></div>`;
 
     return `
     <div class="card">
