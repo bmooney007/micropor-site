@@ -339,42 +339,6 @@ const products = [
     description: "INOX ECLIPSE Safety Glasses with Blue Mirror Lens and Silver Frame."
   },
   // First Aid
-  {
-    slug: "fir-fao-442",
-    title: "First Aid Kit, 299 piece, All Purpose Soft Bag",
-    price: "17.49",
-    listPrice: "29.99",
-    code: "FIR-FAO-442",
-    category: "first-aid",
-    description: "299-piece all-purpose first aid kit in a soft bag. Ideal for workplaces and vehicles."
-  },
-  {
-    slug: "fir-220o",
-    title: "First Aid Kit Auto Vehicle Hard Case 93 pieces",
-    price: "20.35",
-    listPrice: "44.99",
-    code: "FIR-220O",
-    category: "first-aid",
-    description: "93-piece first aid kit in a hard case designed for vehicles and autos."
-  },
-  {
-    slug: "fir-579-520fr",
-    title: "First Responder First Aid Kit 158 piece",
-    price: "139.95",
-    listPrice: "179.95",
-    code: "FIR-579-520FR",
-    category: "first-aid",
-    description: "Professional 158-piece First Responder first aid kit."
-  },
-  {
-    slug: "fir-579-3060",
-    title: "Bloodborne Pathogen Personal Protection Kit",
-    price: "25.99",
-    listPrice: "39.99",
-    code: "FIR-579-3060",
-    category: "first-aid",
-    description: "Bloodborne Pathogen Personal Protection Kit for emergency response."
-  },
   // Head Protection
   {
     slug: "hea-138-14811",
@@ -469,15 +433,6 @@ const products = [
     code: "PAC-BP1848BC",
     category: "packaging-tape",
     description: "Clear Packaging Tape 48mm x 100m. 36 rolls per case."
-  },
-  {
-    slug: "pac-dsp41-401",
-    title: "Glue Dot 1/2inch dia SUPER HIGH tac low profile 1500 roll",
-    price: "17.35",
-    listPrice: null,
-    code: "PAC-DSP41-401",
-    category: "packaging-tape",
-    description: "Glue Dot 1/2 inch diameter SUPER HIGH tac low profile. 1500 per roll."
   },
   // Janitorial - Sanitizer
   {
