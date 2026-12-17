@@ -106,12 +106,12 @@ const products = [
   },
   {
     slug: "glo-2015w",
-    title: "White Disposable Nitrile Gloves",
+    title: "Black Disposable Nitrile Gloves",
     price: "7.49",
     listPrice: "11.50",
     code: "GLO-2015W",
     category: "disposable",
-    description: "White powder free nitrile gloves."
+    description: "Black powder free nitrile gloves."
   },
   // Welding
   {
