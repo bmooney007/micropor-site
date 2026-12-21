@@ -125,8 +125,8 @@ const products = [
   },
   // Work & Utility
   {
-    slug: "glo-0914",
-    title: "General Purpose Work Gloves",
+    slug: "glo-2152",
+    title: "Bald Eagle Mechanics Glove with Pigskin Palm and Stretch Knit Back",
     price: "4.25",
     listPrice: "6.99",
     code: "GLO-2152",
