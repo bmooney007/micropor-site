@@ -135,7 +135,7 @@ const products = [
   },
   {
     slug: "glo-2970",
-    title: "Utility Leather Palm Gloves",
+    title: "GREEN NITRILE GLOVE HIGH PERFORMANCE 15mil FLOCK LINED",
     price: "6.88",
     listPrice: "9.99",
     code: "GLO-2970",
