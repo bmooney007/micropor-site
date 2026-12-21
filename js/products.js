@@ -487,8 +487,8 @@ const products = [
   {
     slug: "cer-bp-dxl",
     title: "CERT Backpack, deluxe model, multiple compartments",
-    price: "34.95",
-    listPrice: "64.99",
+    price: "48.95",
+    listPrice: "74.99",
     code: "CER-BP-DXL",
     categories: ["cert-packs-bags", "cert-basic-gear"],
     codes: ["CER-BP-DXL", "CER-BP-DELUXE"],
