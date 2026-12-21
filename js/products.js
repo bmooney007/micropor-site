@@ -140,7 +140,7 @@ const products = [
     listPrice: "9.99",
     code: "GLO-2970",
     category: "work-utility",
-    description: "Leather palm utility gloves for general work."
+    description: "GREEN NITRILE GLOVE HIGH PERFORMANCE 15mil FLOCK LINED."
   },
   // Accessories
   {
