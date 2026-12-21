@@ -584,15 +584,6 @@ const products = [
     description: "Disposable nuisance-level dust masks. Box of 50."
   },
   {
-    slug: "cer-hardhat-green",
-    title: "Hard Hat, Green, with CERT imprint on sides in white",
-    price: "9.92",
-    listPrice: "18.99",
-    code: "CER-HARDHAT-GREEN",
-    category: "cert-basic-gear",
-    description: "Green hard hat with CERT imprint on the sides in white."
-  },
-  {
     slug: "cer-incident-vest",
     title: "Incident Command Vest",
     price: "16.39",
