@@ -391,7 +391,7 @@ const products = [
     price: "9.92",
     listPrice: "18.99",
     code: "HEA-19828-CERT",
-    category: "head-protection",
+    category: "cert-basic-gear",
     description: "Green Hard Hat with CERT imprint on sides in white. Ideal for CERT teams."
   },
   // Hearing Protection
