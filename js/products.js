@@ -53,7 +53,7 @@ const products = [
     price: "3.25",
     listPrice: "5.99",
     code: "GLO-F4630G",
-    category: "coated",
+    category: "coated-seamless",
     description: "Nitrile micro foam coated gloves for excellent grip."
   },
   // Coated Seamless
