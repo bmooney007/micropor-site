@@ -67,7 +67,7 @@
               : `<div class="card-img-placeholder" style="height:280px;"><span>Image</span></div>`}
           </div>
           <div>
-            <p class="code" style="font-size:1rem;">Code: ${product.code}</p>
+            <p class="code" style="font-size:1rem;">Code: ${typeof getProductCodes === "function" ? getProductCodes(product) : product.code}</p>
             <p class="uom" style="color:#64748b;margin:0.5rem 0;">UoM: ${uom}</p>
             <div style="font-size:1.6rem;margin:1rem 0;">
               <span class="price">$${product.price}</span>

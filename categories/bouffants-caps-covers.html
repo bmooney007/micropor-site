@@ -37,7 +37,7 @@
   <script src="../js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filtered = products.filter(p => p.category === "bouffants-caps-covers");
+      const filtered = products.filter(p => inCategory(p, "bouffants-caps-covers"));
       renderProducts(filtered, "grid");
     });
     const toggle = document.getElementById('navToggle');

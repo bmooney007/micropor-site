@@ -24,7 +24,7 @@
   <script src="../js/products.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filtered = products.filter(p => p.category === "cert");
+      const filtered = products.filter(p => inCategory(p, "cert"));
       const grid = document.getElementById("grid");
       grid.innerHTML = filtered.map(p => `
         <div class="card"><div class="card-body">

@@ -6,6 +6,22 @@ function getProductPath(slug) {
   return 'products/product.html?slug=' + encodeURIComponent(slug);
 }
 
+
+function inCategory(product, cat) {
+  if (!product) return false;
+  if (product.categories && Array.isArray(product.categories)) {
+    return product.categories.includes(cat);
+  }
+  return product.category === cat;
+}
+
+function getProductCodes(product) {
+  if (product.codes && Array.isArray(product.codes) && product.codes.length) {
+    return product.codes.join(" / ");
+  }
+  return product.code || "";
+}
+
 function getImageBasePath() {
   const path = window.location.pathname;
   if (path.includes('/categories/') || path.includes('/products/')) {
@@ -77,7 +93,7 @@ function renderProducts(list, containerId) {
           <span class="price">$${p.price}</span>
           ${p.listPrice ? `<span class="list-price">$${p.listPrice}</span>` : ''}
         </div>
-        <p class="code">Code: ${p.code}</p>
+        <p class="code">Code: ${getProductCodes(p)}</p>
         <p class="uom" style="font-size:0.9rem;color:#64748b;margin:0.25rem 0;">UoM: ${uom}</p>
         <div class="card-actions" style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <a href="${getProductPath(p.slug)}" class="btn-details">View Details →</a>

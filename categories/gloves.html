@@ -54,7 +54,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const gloveCats = ["coated","coated-seamless","cold-weather","cut-resistant","disposable","drivers","mechanics","welding","work-utility","accessories"];
-      const filtered = products.filter(p => gloveCats.includes(p.category) || p.category === "gloves");
+      const filtered = products.filter(p => gloveCats.includes(p.category) || inCategory(p, "gloves"));
       renderProducts(filtered, "grid");
     });
     const toggle = document.getElementById('navToggle');

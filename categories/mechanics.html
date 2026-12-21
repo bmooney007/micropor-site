@@ -35,7 +35,7 @@
   <script src="../js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filtered = products.filter(p => p.category === "mechanics");
+      const filtered = products.filter(p => inCategory(p, "mechanics"));
       renderProducts(filtered, "grid");
     });
     const toggle = document.getElementById('navToggle');

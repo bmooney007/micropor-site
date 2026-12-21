@@ -470,7 +470,8 @@ const products = [
     price: "24.59",
     listPrice: "45.99",
     code: "CER-BP-5C",
-    category: "cert-packs-bags",
+    categories: ["cert-packs-bags", "cert-basic-gear"],
+    codes: ["CER-BP-5C", "CER-BP-5C-BASIC"],
     description: "CERT Backpack with 5 compartments and CERT logo."
   },
   {
@@ -479,7 +480,8 @@ const products = [
     price: "25.49",
     listPrice: "46.99",
     code: "CER-ST55CRT",
-    category: "cert-packs-bags",
+    categories: ["cert-packs-bags", "cert-basic-gear"],
+    codes: ["CER-ST55CRT", "CER-CARGO-BAG"],
     description: "CERT Cargo or Duffel Bag with shoulder strap and 2 zipper pockets."
   },
   {
@@ -488,7 +490,8 @@ const products = [
     price: "34.95",
     listPrice: "64.99",
     code: "CER-BP-DXL",
-    category: "cert-packs-bags",
+    categories: ["cert-packs-bags", "cert-basic-gear"],
+    codes: ["CER-BP-DXL", "CER-BP-DELUXE"],
     description: "Deluxe CERT Backpack with multiple compartments and CERT logo."
   },
 
@@ -591,32 +594,5 @@ const products = [
     code: "CER-INCIDENT-VEST",
     category: "cert-basic-gear",
     description: "Incident Command Vest for CERT team leadership and organization."
-  },
-  {
-    slug: "cer-bp-5c-basic",
-    title: "CERT Backpack, 5 compartments, with CERT logo",
-    price: "24.59",
-    listPrice: "45.99",
-    code: "CER-BP-5C-BASIC",
-    category: "cert-basic-gear",
-    description: "CERT Backpack with 5 compartments and CERT logo."
-  },
-  {
-    slug: "cer-cargo-bag",
-    title: "CERT Cargo or Duffel Bag, with shoulder strap, 2 zipper pockets",
-    price: "25.49",
-    listPrice: "46.99",
-    code: "CER-CARGO-BAG",
-    category: "cert-basic-gear",
-    description: "CERT Cargo or Duffel Bag with shoulder strap and 2 zipper pockets."
-  },
-  {
-    slug: "cer-bp-deluxe",
-    title: "CERT Backpack, deluxe model, with multiple compartments & CERT logo",
-    price: "48.95",
-    listPrice: "74.99",
-    code: "CER-BP-DELUXE",
-    category: "cert-basic-gear",
-    description: "Deluxe CERT Backpack with multiple compartments and CERT logo."
   }
 ];

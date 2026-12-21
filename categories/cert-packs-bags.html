@@ -35,7 +35,7 @@
   <script src="../js/products.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filtered = products.filter(p => p.category === "cert-packs-bags");
+      const filtered = products.filter(p => inCategory(p, "cert-packs-bags"));
       const grid = document.getElementById("grid");
       if (!filtered.length) {
         grid.innerHTML = '<div class="empty-state"><h3>Products coming soon</h3><p>Call 801-975-7650 for current availability.</p><a href="tel:8019757650" class="contact-cta">Call Us</a></div>';
