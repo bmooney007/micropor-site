@@ -129,9 +129,9 @@ const products = [
     title: "General Purpose Work Gloves",
     price: "4.25",
     listPrice: "6.99",
-    code: "GLO-0914",
+    code: "GLO-2152",
     category: "work-utility",
-    description: "Durable general purpose work gloves."
+    description: "Bald Eagle Mechanics Glove with Pigskin Palm and Stretch Knit Back."
   },
   {
     slug: "glo-2970",
